@@ -1,0 +1,67 @@
+
+#signup
+###
+POST http://127.0.0.1:8000/register/ 
+Content-Type: application/json
+
+{
+    "username":"django",
+    "email":"django@gmail.com",
+    "password":"password@123"
+}
+
+#create
+###
+POST http://127.0.0.1:8000/lead/
+Content-Type: application/json
+Authorization: Basic django:password@123
+
+{
+  "name": "Rahul Menonx",
+  "email": "rahul.menonx@example.com",
+  "phone": "9876543210",
+  "source": "Website",
+  "status": "New"
+}
+
+
+#list
+###
+GET http://127.0.0.1:8000/lead/
+Accept:application/json
+Authorization: Basic django:password@123
+
+# api call for retrieve lead
+###
+GET http://127.0.0.1:8000/lead/1/
+Accept: application/json
+Authorization: Basic django:password@123
+
+
+# api call for update lead
+###
+PUT http://127.0.0.1:8000/lead/1/
+Content-Type: application/json
+Authorization: Basic django:password@123
+
+{
+  
+  "name": "Rahul ",
+  "email": "rahul.menon@example.com",
+  "phone": "9876543210",
+  "source": "Website",
+  "status": "New"
+ 
+}
+
+
+
+# api call for delete lead
+###
+DELETE http://127.0.0.1:8000/lead/2/
+Authorization: Basic django:password@123
+
+###
+GET  http://127.0.0.1:8000/summary/
+Content-Type: application/json
+Authorization: Basic django:password@123
